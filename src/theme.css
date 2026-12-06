@@ -1,0 +1,171 @@
+/* "Painted hull" theme: harbour paint, life-raft orange, a waterline stripe. Delete this import to revert the look. */
+:root {
+  --sea: #0e2b34;
+  --sea-deep: #091f27;
+  --hull: #ecebe0;
+  --flare: #f26a2e;
+  --flare-edge: #a83f12;
+  --buoy: #f4c45a;
+  --glass: #84bfae;
+  --line: rgba(160, 200, 196, 0.24);
+  --ink: var(--hull);
+  --ink-dim: rgba(236, 235, 224, 0.72);
+  --accent: var(--buoy);
+  --accent-2: var(--glass);
+  --font: 'Barlow', 'Avenir Next', system-ui, sans-serif;
+  --display: 'Big Shoulders Stencil Display', 'Barlow', sans-serif;
+  --waterline: linear-gradient(var(--hull) 0 3px, transparent 3px 5px, var(--flare) 5px 10px, transparent 10px);
+}
+button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--buoy); outline-offset: 2px; }
+
+/* ── Wordmark ── */
+.logo { font-family: var(--display); font-weight: 800; letter-spacing: 0.02em; line-height: 0.86; text-shadow: 0 6px 0 rgba(9, 31, 39, 0.45); }
+.tag { font-size: 20px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--buoy); margin: 6px 0 14px; }
+#loading { background: var(--sea-deep); }
+
+/* ── Title + pause: one column down the port side, the island keeps the rest of the screen ── */
+#title, #pause {
+  justify-content: flex-start;
+  align-items: stretch;
+  background: linear-gradient(90deg, rgba(9, 31, 39, 0.96) 0, rgba(9, 31, 39, 0.88) 440px, rgba(9, 31, 39, 0) 800px);
+}
+.sheet {
+  display: flex;
+  flex-direction: column;
+  width: min(560px, 100vw);
+  max-width: none;
+  padding: 0 40px 0 clamp(20px, 5vw, 64px);
+  overflow-y: auto;
+  text-align: left;
+}
+.sheet > * { flex-shrink: 0; }
+.sheet > :first-child { margin-top: auto; padding-top: 24px; }
+.sheet > :last-child { margin-bottom: auto; padding-bottom: 24px; }
+.sheet .logo { font-size: clamp(60px, 11vh, 104px); }
+.sheet .small-logo { font-size: 68px; margin-bottom: 18px; }
+.sheet .story { font-size: 16px; line-height: 1.5; margin: 0 0 8px; max-width: 42ch; text-shadow: none; }
+.sheet .story br { display: none; }
+.sheet .goal { color: var(--glass); font-weight: 600; }
+.sheet .small { margin-top: 10px; }
+
+/* buttons: enamel with a hard lower edge that presses in */
+.mode, .diff, .join-row button, .mp button, .cta, .btn, .panel-tab, .lang-toggle button {
+  font-family: var(--font);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
+}
+
+.mode-pick { margin: 14px 0 0; }
+.title-name { width: 100%; text-align: left; border-radius: 6px; border: 2px solid var(--line); background: var(--sea-deep); padding: 10px 14px; margin-bottom: 14px; }
+.mode-row { display: flex; flex-direction: column; flex-wrap: nowrap; gap: 12px; }
+.mode { width: 100%; gap: 2px; padding: 12px 18px; border: 0; border-radius: 8px; background: var(--sea); box-shadow: 0 5px 0 #05141a, inset 0 0 0 2px var(--line); }
+.mode b { font-family: var(--display); font-size: 30px; line-height: 1; letter-spacing: 0.02em; text-transform: none; }
+.mode span { font-size: 14px; }
+.mode[data-mode='solo'] { background: var(--flare); color: #1d0d04; box-shadow: 0 5px 0 var(--flare-edge); }
+.mode[data-mode='solo'] b { font-size: 42px; }
+.mode[data-mode='solo'] span { color: #2c1205; font-weight: 600; }
+.mode[data-mode='create'] b { color: var(--glass); }
+.mode-join { box-shadow: inset 0 0 0 2px var(--line); background: rgba(14, 43, 52, 0.6); }
+.mode-join b { color: var(--hull); }
+button.mode:hover, .mode-join:focus-within { transform: none; border-color: transparent; }
+button.mode:hover { background: #164251; }
+button.mode[data-mode='solo']:hover { background: #ff7d40; }
+button.mode:active, .diff:active { transform: translateY(4px); box-shadow: 0 1px 0 #05141a; }
+.join-row input { border-radius: 6px; border: 2px solid var(--line); background: var(--sea-deep); text-transform: uppercase; font-weight: 700; }
+.join-row button { border: 0; border-radius: 6px; background: var(--hull); color: var(--sea-deep); font-weight: 700; padding: 8px 22px; box-shadow: 0 4px 0 #8d9489; }
+.join-row button:active { transform: translateY(3px); box-shadow: 0 1px 0 #8d9489; }
+
+/* difficulty: each row shows the boat you will have to build */
+.step-head { justify-content: flex-start; text-transform: none; letter-spacing: 0; margin-top: 12px; color: var(--hull); font-weight: 600; }
+.link-btn { color: var(--buoy); font-weight: 600; }
+.difficulty-pick { flex-direction: column; flex-wrap: nowrap; gap: 12px; margin: 14px 0 4px; }
+.diff { width: 100%; display: grid; grid-template-columns: 74px 1fr; column-gap: 14px; row-gap: 2px; align-items: center; padding: 12px 16px; border: 0; border-radius: 8px; background: var(--sea); box-shadow: 0 5px 0 #05141a, inset 0 0 0 2px var(--line); }
+.diff svg { grid-row: span 2; width: 74px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.diff b { font-family: var(--display); font-size: 28px; line-height: 1; letter-spacing: 0.02em; text-transform: none; }
+.diff span { font-size: 14px; }
+.diff:hover { transform: none; background: #164251; border-color: transparent; }
+.diff[data-difficulty='easy'] svg { color: var(--glass); }
+.diff[data-difficulty='medium'] svg, .diff[data-difficulty='medium'] b { color: var(--buoy); }
+.diff[data-difficulty='hard'] svg, .diff[data-difficulty='hard'] b { color: #ff8a5c; }
+
+/* controls: folded away until wanted, then a two-column list */
+.keys { margin-top: 18px; cursor: default; }
+.keys summary { cursor: pointer; font-weight: 700; color: var(--buoy); width: max-content; }
+.keys .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 18px; margin: 10px 0 0; justify-content: start; }
+.controls b { display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: 4px; background: var(--sea); box-shadow: 0 2px 0 #05141a, inset 0 0 0 1px var(--line); }
+
+/* ── Pause ── */
+.cta { align-self: flex-start; margin: 0 0 18px; padding: 12px 34px; border: 0; border-radius: 8px; background: var(--flare); color: #1d0d04; box-shadow: 0 5px 0 var(--flare-edge); font-family: var(--display); font-size: 30px; letter-spacing: 0.02em; text-transform: none; animation: none; }
+#pause:hover .cta { background: #ff7d40; }
+.options { flex-direction: column; gap: 10px; margin: 0 0 16px; }
+.options label, .options .opt-lang { display: flex; justify-content: space-between; align-items: center; max-width: 380px; }
+.options input[type='range'] { accent-color: var(--flare); width: 190px; }
+.sheet .mp { margin: 0; max-width: none; border: 0; border-radius: 8px; background: var(--sea); box-shadow: inset 0 0 0 2px var(--line); }
+.mp-title { text-transform: none; letter-spacing: 0; font-size: 16px; }
+.mp-row { flex-wrap: wrap; }
+.mp input { border-radius: 6px; border: 2px solid var(--line); background: var(--sea-deep); }
+.mp input#mp-room { text-transform: uppercase; }
+.mp button { border: 0; border-radius: 6px; background: var(--hull); color: var(--sea-deep); font-weight: 700; box-shadow: 0 3px 0 #8d9489; }
+.mp button:hover { background: #fff; }
+
+@media (max-width: 760px) {
+  #title, #pause { background: rgba(9, 31, 39, 0.88); }
+}
+
+/* ── In game: same paint on the HUD and menus ── */
+#hud {
+  --hud-glass: rgba(11, 37, 46, 0.86);
+  --hud-glass-strong: #0e2b34;
+  --hud-line: var(--line);
+  --hud-inner: inset 0 0 0 0 transparent;
+  --hud-drop: 0 4px 0 rgba(4, 17, 22, 0.55);
+  --ink: var(--hull);
+  --ink-dim: rgba(236, 235, 224, 0.7);
+  --accent: var(--buoy);
+  --hud-serif: var(--font);
+}
+#hud .hud-glass { border-radius: 6px; }
+#hud .hud-compass { border-radius: 4px; background: var(--hud-glass); border-color: var(--line); }
+#hud .panel { border: 0; border-radius: 8px; outline: none; padding-top: 10px; background: var(--waterline), var(--sea); box-shadow: 0 8px 0 #05141a, 0 24px 60px rgba(0, 0, 0, 0.5); }
+#hud .panel-title { font-family: var(--display); font-size: 36px; line-height: 1; letter-spacing: 0.02em; }
+#hud .panel-sub, #hud .muted-note { font-size: 13px; }
+#hud .panel-tab { border-radius: 6px; font-size: 14px; font-weight: 600; background: var(--sea-deep); }
+#hud .panel-tab.on { background: var(--hull); color: var(--sea-deep); box-shadow: 0 3px 0 #8d9489; }
+#hud .sec-title, #hud .clk-day { text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 700; }
+#hud .recipe { border-radius: 6px; background: var(--sea-deep); border: 0; box-shadow: inset 4px 0 0 var(--line); }
+#hud .recipe.ok { background: #123a3a; box-shadow: inset 4px 0 0 var(--glass); }
+#hud .recipe.no { opacity: 0.82; }
+#hud .req-chip { border-radius: 4px; }
+#hud .btn { border: 0; border-radius: 6px; letter-spacing: 0; font-size: 14px; background: var(--flare); color: #1d0d04; box-shadow: 0 4px 0 var(--flare-edge); }
+#hud .btn:disabled { background: #274650; color: rgba(236, 235, 224, 0.55); box-shadow: none; }
+#hud .btn:not(:disabled):active { transform: translateY(3px); box-shadow: 0 1px 0 var(--flare-edge); }
+#hud .slot { border-radius: 5px; }
+.net-ui { font-family: var(--font); }
+.net-msg { background: rgba(11, 37, 46, 0.8); }
+@media (prefers-reduced-motion: reduce) {
+  .mode, .diff, .cta, .btn { transition: none; }
+}
+
+/* short laptop screens: keep every choice on one screen */
+@media (max-height: 800px) {
+  .sheet > :first-child { padding-top: 14px; }
+  .sheet .logo { font-size: 72px; }
+  .sheet .small-logo { font-size: 56px; margin-bottom: 12px; }
+  .sheet .story { font-size: 15px; }
+  .tag { margin: 4px 0 8px; font-size: 18px; }
+  .mode-pick { margin-top: 8px; }
+  .title-name { padding: 7px 14px; margin-bottom: 10px; }
+  .mode-row { gap: 10px; }
+  .mode { padding: 8px 16px; }
+  .mode[data-mode='solo'] b { font-size: 34px; }
+  .mode b { font-size: 26px; }
+  .keys { margin-top: 10px; }
+  .sheet .small { margin-top: 6px; }
+}
+.mp input#mp-room { flex-basis: 134px; letter-spacing: 0.08em; }
+
+/* review fixes: keep sizes/hover states the base styles had */
+#hud .screen-card .btn { font-size: 16px; }
+#hud .inv-acts .btn { font-size: 12px; }
+#hud .panel-tab:not(.on):hover { background: #164251; }
+#hud .slot.lit::after { border-radius: 7px; }
+.net-ui .net-msg { background: rgba(11, 37, 46, 0.8); } /* net.css loads later, so outrank it */

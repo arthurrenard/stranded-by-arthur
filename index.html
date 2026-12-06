@@ -27,7 +27,7 @@
     </div>
 
     <div id="title" class="overlay hidden">
-      <div class="overlay-card">
+      <div class="overlay-card sheet">
         <div class="logo">STRANDED</div>
         <div class="tag">Driftwood Isle</div>
         <p class="story">
@@ -37,7 +37,7 @@
         <p class="story goal">Rebuild a boat from the wreckage and sail home, or get spotted by the search party.</p>
         <!-- Step 1: how do you want to play? (wired in main.js: wireTitle) -->
         <div id="mode-pick" class="mode-pick" data-stop>
-          <input id="title-name" class="title-name" type="text" maxlength="16" placeholder="Your name" autocomplete="off" />
+          <input id="title-name" class="title-name" type="text" maxlength="16" placeholder="Your name" aria-label="Your name" autocomplete="off" />
           <div class="mode-row">
             <button class="mode" data-mode="solo"><b>Play solo</b><span>Just you and the island. You can still open a lobby later from the pause menu.</span></button>
             <button class="mode" data-mode="create"><b>Create lobby</b><span>Host a game and share the 6-letter code with friends.</span></button>
@@ -45,7 +45,7 @@
               <b>Join lobby</b>
               <span>Enter a friend's code.</span>
               <div class="join-row">
-                <input id="title-room" type="text" maxlength="6" placeholder="CODE" autocomplete="off" spellcheck="false" />
+                <input id="title-room" type="text" maxlength="6" placeholder="Code" aria-label="Lobby code" autocomplete="off" spellcheck="false" />
                 <button id="title-join" type="button">Join</button>
               </div>
               <span id="title-join-msg" class="join-msg"></span>
@@ -56,23 +56,26 @@
         <div id="difficulty-step" class="hidden" data-stop>
           <div class="step-head"><button id="title-back" type="button" class="link-btn">← Back</button><span id="step-title">Choose a difficulty</span></div>
         <div class="difficulty-pick" data-stop>
-          <button class="diff" data-difficulty="easy"><b>Easy</b><span>A forgiving island. Build a simple driftwood raft.</span></button>
-          <button class="diff" data-difficulty="medium"><b>Medium</b><span>Thirst and wounds hit harder. Build an outrigger sailboat.</span></button>
-          <button class="diff" data-difficulty="hard"><b>Hard</b><span>Hunger and thirst hurt before they run out. Rebuild a motor launch.</span></button>
+          <button class="diff" data-difficulty="easy"><svg viewBox="0 0 64 46" aria-hidden="true"><path d="M6 30h52M8 36h48M12 30v6M32 30v6M52 30v6M32 30V8M32 10l16 8H32"/></svg><b>Easy</b><span>A forgiving island. Build a simple driftwood raft.</span></button>
+          <button class="diff" data-difficulty="medium"><svg viewBox="0 0 64 46" aria-hidden="true"><path d="M10 28h40l-8 9H18zM30 28V4l18 20H30M30 8L16 24h14M4 41h30M16 37v4"/></svg><b>Medium</b><span>Thirst and wounds hit harder. Build an outrigger sailboat.</span></button>
+          <button class="diff" data-difficulty="hard"><svg viewBox="0 0 64 46" aria-hidden="true"><path d="M5 25h54l-9 12H13zM18 25V14h22l7 11M24 19h12M30 14V8M5 41h20M33 41h26"/></svg><b>Hard</b><span>Hunger and thirst hurt before they run out. Rebuild a motor launch.</span></button>
         </div>
         </div>
+        <details class="keys" data-stop>
+          <summary>Controls</summary>
         <div class="controls">
           <span><b data-keys="move" translate="no" class="notranslate">WASD / ZQSD</b> move</span><span><b translate="no" class="notranslate">Shift</b> sprint</span><span><b translate="no" class="notranslate">Space</b> jump / swim up</span>
           <span><b data-keys="dive" translate="no" class="notranslate">X</b> dive</span><span><b data-keys="interact" translate="no" class="notranslate">E / Click</b> interact</span><span><b data-keys="secondary" translate="no" class="notranslate">R</b> secondary action</span><span><b data-keys="useItem" translate="no" class="notranslate">F / Right-click</b> use item</span>
           <span><b translate="no" class="notranslate">1-9 / Wheel</b> hotbar</span><span><b data-keys="drop" translate="no" class="notranslate">Q</b> drop</span><span><b data-keys="craft" translate="no" class="notranslate">Tab / C</b> craft</span><span><b data-keys="journal" translate="no" class="notranslate">J</b> journal</span>
           <span><b data-keys="map" translate="no" class="notranslate">M</b> map</span><span><b data-keys="torch" translate="no" class="notranslate">T</b> torch</span><span><b data-keys="wave" translate="no" class="notranslate">G</b> wave for help</span><span><b data-keys="mute" translate="no" class="notranslate">N</b> mute</span>
         </div>
+        </details>
         <div class="muted small">Headphones recommended · intro can be skipped with Space</div>
       </div>
     </div>
 
     <div id="pause" class="overlay hidden">
-      <div class="overlay-card">
+      <div class="overlay-card sheet">
         <div class="logo small-logo">Paused</div>
         <div class="cta">Click to resume</div>
         <div class="options" data-stop>
@@ -82,7 +85,7 @@
         </div>
         <!-- Multiplayer (wired by src/net/net.js). Hidden until the net module enables it. -->
         <div id="mp" class="mp hidden" data-stop>
-          <div class="mp-title">🌐 Multiplayer <span id="mp-status" class="mp-status">offline</span></div>
+          <div class="mp-title">Multiplayer <span id="mp-status" class="mp-status">offline</span></div>
           <div class="mp-row">
             <input id="mp-name" type="text" maxlength="16" placeholder="Your name" autocomplete="off" />
             <input id="mp-server" type="text" placeholder="Server (wss://…)" autocomplete="off" />
@@ -95,12 +98,15 @@
           </div>
           <div id="mp-players" class="mp-players"></div>
         </div>
+        <details class="keys" data-stop>
+          <summary>Controls</summary>
         <div class="controls">
           <span><b data-keys="move" translate="no" class="notranslate">WASD / ZQSD</b> move</span><span><b translate="no" class="notranslate">Shift</b> sprint</span><span><b translate="no" class="notranslate">Space</b> jump / swim up</span>
           <span><b data-keys="dive" translate="no" class="notranslate">X</b> dive</span><span><b data-keys="interact" translate="no" class="notranslate">E / Click</b> interact</span><span><b data-keys="secondary" translate="no" class="notranslate">R</b> secondary action</span><span><b data-keys="useItem" translate="no" class="notranslate">F / Right-click</b> use item</span>
           <span><b translate="no" class="notranslate">1-9 / Wheel</b> hotbar</span><span><b data-keys="drop" translate="no" class="notranslate">Q</b> drop</span><span><b data-keys="craft" translate="no" class="notranslate">Tab / C</b> craft</span><span><b data-keys="journal" translate="no" class="notranslate">J</b> journal</span>
           <span><b data-keys="map" translate="no" class="notranslate">M</b> map</span><span><b data-keys="torch" translate="no" class="notranslate">T</b> torch</span><span><b data-keys="wave" translate="no" class="notranslate">G</b> wave for help</span><span><b data-keys="mute" translate="no" class="notranslate">N</b> mute</span>
         </div>
+        </details>
       </div>
     </div>
 

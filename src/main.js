@@ -36,6 +36,11 @@ import * as Fishing from './gameplay/fishing.js';
 import * as Rescue from './story/rescue.js';
 import * as EasterEggs from './story/eastereggs.js';
 import * as Intro from './story/intro.js';
+import '@fontsource/big-shoulders-stencil-display/latin-800';
+import '@fontsource/barlow/latin-400';
+import '@fontsource/barlow/latin-600';
+import '@fontsource/barlow/latin-700';
+import './theme.css'; // last on purpose: restyles style.css, hud.css and net.css
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
